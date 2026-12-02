@@ -1227,6 +1227,17 @@ body:has(.landing) .theme-toggle {
   .hero-actions .btn {
     flex: 1 1 150px;
   }
+  /* Full-width: keep the label centred and pin the arrow to the pill's end. */
+  .hero-actions .btn-solid {
+    position: relative;
+    padding-inline: 52px;
+  }
+  .hero-actions .btn-solid .btn-icon {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    margin-top: -17px;
+  }
   body:has(.landing) .site-header nav {
     margin-inline: auto 0;
     border: 0;

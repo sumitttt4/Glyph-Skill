@@ -1,11 +1,12 @@
 <!doctype html>
 <html><head><meta charset="utf-8">
 <style>
-@font-face{font-family:Jakarta;src:url(../../node_modules/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2) format("woff2");font-weight:200 800}
+@font-face{font-family:Jakarta;src:url(/node_modules/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2) format("woff2");font-weight:200 800}
 *{box-sizing:border-box;margin:0}
 html,body{width:1200px;height:630px;background:#fff}
-body{font-family:Jakarta,sans-serif;color:#171717;position:relative;overflow:hidden;
- background:radial-gradient(900px 520px at 100% 0%,#e7f1ff 0%,#fff 62%)}
+body{font-family:Jakarta,sans-serif;color:#171717;position:relative;overflow:hidden;background:#fff}
+.art{position:absolute;top:28px;right:28px;bottom:28px;width:460px;border-radius:28px;overflow:hidden;background:#0f1d38}
+.art>div{position:absolute;inset:0}
 .brand{position:absolute;left:72px;top:64px;display:flex;align-items:center;gap:14px;font-size:26px;font-weight:600;letter-spacing:-.02em}
 .brand svg{width:44px;height:44px}
 h1{position:absolute;left:72px;top:168px;font-size:66px;line-height:1;font-weight:500;letter-spacing:-.05em}
@@ -13,7 +14,7 @@ h1 em{display:block;font-style:normal;font-weight:400;color:#1f49d6}
 p{position:absolute;left:72px;top:322px;max-width:520px;font-size:23px;line-height:1.45;color:#545454;letter-spacing:-.01em}
 .btn{position:absolute;left:72px;top:400px;display:flex;align-items:center;gap:16px;height:58px;padding:0 8px 0 26px;border-radius:999px;background:#171717;color:#fff;font-size:21px;font-weight:500;letter-spacing:-.01em;box-shadow:0 12px 28px -14px #17171799}
 .btn i{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#b5d5ff;color:#152e50}
-.card{position:absolute;right:64px;top:128px;width:360px;border:1px solid #dedede;border-radius:20px;background:#fff;box-shadow:0 30px 60px -36px #142e5055;overflow:hidden}
+.card{position:absolute;right:78px;top:150px;width:350px;border:1px solid #ffffff33;border-radius:20px;background:#fff;box-shadow:0 30px 60px -20px #050b18cc;overflow:hidden}
 .bar{display:flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-bottom:1px solid #ececec;font-size:14px;color:#545454}
 .bar b{width:9px;height:9px;border-radius:50%;background:#dedede}
 .bar span{margin-left:8px}
@@ -27,6 +28,7 @@ li.ok i{background:#1f49d6;color:#fff}
 <h1>Give the design<em>a little more thought.</em></h1>
 <p>A frontend design skill for AI coding assistants.</p>
 <div class="btn">Install Design Skill<i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></div>
+<div class="art"><div id="shader"></div></div>
 <div class="card">
  <div class="bar"><b></b><b></b><b></b><span>assistant session</span></div>
  <ol>
@@ -36,4 +38,16 @@ li.ok i{background:#1f49d6;color:#fff}
   <li class="ok"><i>✓</i><div>Verify<small>keyboard · 320px · contrast</small></div></li>
  </ol>
 </div>
+<script type="module">
+import { ShaderMount, ditheringFragmentShader, getShaderColorFromString, DitheringShapes, DitheringTypes, ShaderFitOptions } from "/node_modules/@paper-design/shaders/dist/index.js";
+const el = document.getElementById("shader");
+new ShaderMount(el, ditheringFragmentShader, {
+  u_colorBack: getShaderColorFromString("#0f1d38"),
+  u_colorFront: getShaderColorFromString("#6f9de8"),
+  u_shape: DitheringShapes.warp, u_type: DitheringTypes["4x4"], u_pxSize: 3,
+  u_fit: ShaderFitOptions.none, u_scale: 0.9, u_rotation: 0, u_offsetX: 0, u_offsetY: 0,
+  u_originX: 0.5, u_originY: 0.5, u_worldWidth: 0, u_worldHeight: 0,
+}, undefined, 0, 4200, 1);
+requestAnimationFrame(() => requestAnimationFrame(() => { document.body.dataset.ready = "1"; }));
+</script>
 </body></html>

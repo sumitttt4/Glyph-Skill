@@ -14,14 +14,14 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     siteName: "Design Skill",
-    title: "Design Skill — Design decisions, made deliberate",
+    title: "Design Skill — give the design more thought",
     description: "A frontend design skill for AI coding assistants. Understand, compose, build and verify.",
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Design Skill — Good interfaces start with better decisions." }],
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Design Skill — Give the design a little more thought." }],
   },
   twitter: {
     card: "summary_large_image",
     creator: "@sumitthq",
-    images: [{ url: "/og.png", alt: "Design Skill — Good interfaces start with better decisions." }],
+    images: [{ url: "/og.png", alt: "Design Skill — Give the design a little more thought." }],
   },
 };
 const themeScript = `(function(){try{var t=localStorage.getItem('ds-theme');document.documentElement.dataset.theme=t==='light'||t==='dark'?t:matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'}catch(e){document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'}})()`;

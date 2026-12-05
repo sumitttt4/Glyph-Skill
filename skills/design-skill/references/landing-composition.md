@@ -57,3 +57,9 @@ Order sections by the visitor's questions: what is it, is it for me, how does it
 ### Keep it honest
 * **Confidence Level**: Requirement
 * **Constraint**: Fictional products, people, logos, ratings and numbers must be labelled as samples or left out. Never invent testimonials or customer logos for a real product. A polished page with fake proof is still a failure.
+
+### Structure public pages for search and answer engines (SEO and AEO)
+* **Confidence Level**: Pattern
+* **Purpose**: Make public product and docs pages easy for both people and AI answer engines to parse accurately.
+* **Reasoning**: Pages built from generic divs, vague slogans and hidden client-only text rank poorly and get misquoted by search and AI systems.
+* **Constraint**: Use one `<h1>` and a clean heading hierarchy. Open with a plain 40 to 60 word summary of what the product does and who it serves. Use real HTML `<table>` markup for comparisons and native `<details>` for FAQs. Pair visible content with accurate JSON-LD structured data (`SoftwareApplication`, `FAQPage`, `WebSite`, `BreadcrumbList`), canonical URLs, `sitemap.xml`, crawler-friendly `robots.txt`, and `/llms.txt` for developer tools. Never fabricate claims in schema that do not exist visibly on the page.

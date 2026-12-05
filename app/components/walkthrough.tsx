@@ -12,9 +12,9 @@ const scenarios = [
     title: "Today's attention",
     sub: "Sample dispatch queue · illustrative data",
     items: [
-      ["DLV–1042", "Address needs checking", "Review"],
-      ["DLV–1048", "Delivery rescheduled", "Waiting"],
-      ["DLV–1051", "Ready for dispatch", "Ready"],
+      ["DLV-1042", "Address needs checking", "Review"],
+      ["DLV-1048", "Delivery rescheduled", "Waiting"],
+      ["DLV-1051", "Ready for dispatch", "Ready"],
     ],
   },
   {

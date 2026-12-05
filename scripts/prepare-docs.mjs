@@ -44,6 +44,7 @@ const groups = [
     [
       "visual-craft.md",
       "starter-kit.md",
+      "glaze-ui.md",
       "typography-rules.md",
       "core-color-rules.md",
       "design-tokens.md",
@@ -55,6 +56,7 @@ const groups = [
     "Product UI",
     [
       "product-ui.md",
+      "ai-interfaces.md",
       "forms.md",
       "data-visualization.md",
       "component-rules.md",
@@ -133,7 +135,7 @@ function render(file) {
           ? "Load after `starter.css` for apps, dashboards, admin and settings screens. It reuses the same `--g-*` tokens, so direction presets still apply, and adds status tokens, density modes and dark tokens. Class reference and markup: [starter kit](../references/starter-kit.md#product-kit); guidance: [product UI](../references/product-ui.md)."
           : "Copy into the project, wrap the page in `class=\"g\"` and optionally set `data-direction` to one of the twelve presets. Class reference and markup: [starter kit](../references/starter-kit.md); recipes: [style directions](../references/style-directions.md)."
       }\n\n## Source\n\n\`\`\`css\n${file.text}\n\`\`\``
-    : file.text.replace(/^---\n[\s\S]*?\n---\n/, "");
+    : file.text.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, "");
   const html = marked
     .parse(source)
     .replace(/<table>/g, '<div class="doc-table-wrap" tabindex="0" role="region" aria-label="Table"><table>')
@@ -162,8 +164,8 @@ for (const [group, list] of [...groups, ["More references", []]]) {
         ? "SKILL.md"
         : (file.text.match(/^# (.+)$/m)?.[1] ?? basename);
     const intro = file.text
-      .replace(/^---\n[\s\S]*?\n---\n/, "")
-      .split("\n\n")
+      .replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, "")
+      .split(/\r?\n\r?\n/)
       .find((p) => p.trim() && !p.startsWith("#"));
     const description =
       descriptions[basename] ??

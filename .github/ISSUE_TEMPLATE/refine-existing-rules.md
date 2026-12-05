@@ -16,7 +16,7 @@ assignees: ""
 
 ## Suggested Improvement
 
-<!-- What should change? Be specific — new threshold, additional exception, clearer constraint language, etc. -->
+<!-- What should change? Be specific: new threshold, additional exception, clearer constraint language, etc. -->
 
 ## Real-World Example
 
@@ -36,4 +36,4 @@ assignees: ""
 
 ## Additional Context
 
-<!-- Anything else — which agent you tested with, framework used, screenshots, etc. -->
+<!-- Anything else: which agent you tested with, framework used, screenshots, etc. -->

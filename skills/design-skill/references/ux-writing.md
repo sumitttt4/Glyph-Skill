@@ -18,7 +18,7 @@ Load whenever the interface has words: headlines, buttons, labels, errors, empty
 * **Confidence Level**: Taste hypothesis
 * **Purpose**: Earn trust with concrete claims.
 * **Reasoning**: Generic superlatives are the clearest sign of unconsidered, machine-written copy.
-* **Constraint**: Say what the product does, for whom, and the result. Replace adjectives with facts, numbers or examples. Avoid stock phrases: "unlock the power of", "revolutionize", "seamless", "cutting-edge", "next-generation", "supercharge", "elevate", "in today's fast-paced world", "take X to the next level", "all-in-one solution". Avoid em-dash-heavy rhythm, triplet lists in every sentence and rhetorical questions as headlines.
+* **Constraint**: Say what the product does, for whom, and the result. Replace adjectives with facts, numbers or examples. Avoid stock phrases: "unlock the power of", "revolutionize", "seamless", "cutting-edge", "next-generation", "supercharge", "elevate", "in today's fast-paced world", "take X to the next level", "all-in-one solution". Avoid em dashes in UI copy, headings, metadata and docs; use periods, colons, commas or parentheses instead for crisp, direct sentences. Avoid triplet lists in every sentence and rhetorical questions as headlines.
 * **Example**:
   * **Bad**: "Unlock the power of seamless, AI-driven collaboration."
   * **Good**: "Meeting notes that write themselves, with action items assigned before the call ends."
@@ -86,5 +86,5 @@ Load whenever the interface has words: headlines, buttons, labels, errors, empty
 2. Headlines are specific; no stock superlatives.
 3. Buttons are verb + object; dialogs repeat the action verb; links describe their destination.
 4. Errors say what happened and how to recover; empty states offer the next action.
-5. Sentence case and consistent terminology throughout.
+5. Sentence case, zero em-dash filler, and consistent terminology throughout.
 6. Strings are translatable (no concatenation), have room to grow and use `Intl` formatting.

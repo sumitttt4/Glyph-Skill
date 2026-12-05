@@ -1,49 +1,53 @@
 <!doctype html>
 <html><head><meta charset="utf-8">
 <style>
-@font-face{font-family:Jakarta;src:url(/node_modules/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2) format("woff2");font-weight:200 800}
+@font-face{font-family:Geist;src:url(/node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2) format("woff2");font-weight:200 800}
 *{box-sizing:border-box;margin:0}
-html,body{width:1200px;height:630px;background:#fff}
-body{font-family:Jakarta,sans-serif;color:#171717;position:relative;overflow:hidden;background:#fff}
-.art{position:absolute;top:28px;right:28px;bottom:28px;width:460px;border-radius:28px;overflow:hidden;background:#0f1d38}
+html,body{width:1200px;height:630px;background:#f7f8fa}
+body{font-family:Geist,system-ui,sans-serif;color:#0f131a;position:relative;overflow:hidden;background:#f7f8fa}
+.art{position:absolute;top:28px;right:28px;bottom:28px;width:468px;border-radius:26px;overflow:hidden;background:#0b142c}
 .art>div{position:absolute;inset:0}
-.brand{position:absolute;left:72px;top:64px;display:flex;align-items:center;gap:14px;font-size:26px;font-weight:600;letter-spacing:-.02em}
-.brand svg{width:44px;height:44px}
-h1{position:absolute;left:72px;top:168px;font-size:66px;line-height:1;font-weight:500;letter-spacing:-.05em}
-h1 em{display:block;font-style:normal;font-weight:400;color:#1f49d6}
-p{position:absolute;left:72px;top:322px;max-width:520px;font-size:23px;line-height:1.45;color:#545454;letter-spacing:-.01em}
-.btn{position:absolute;left:72px;top:400px;display:flex;align-items:center;gap:16px;height:58px;padding:0 8px 0 26px;border-radius:999px;background:#171717;color:#fff;font-size:21px;font-weight:500;letter-spacing:-.01em;box-shadow:0 12px 28px -14px #17171799}
-.btn i{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#b5d5ff;color:#152e50}
-.card{position:absolute;right:78px;top:150px;width:350px;border:1px solid #ffffff33;border-radius:20px;background:#fff;box-shadow:0 30px 60px -20px #050b18cc;overflow:hidden}
-.bar{display:flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-bottom:1px solid #ececec;font-size:14px;color:#545454}
-.bar b{width:9px;height:9px;border-radius:50%;background:#dedede}
+.brand{position:absolute;left:68px;top:60px;display:flex;align-items:center;gap:14px;font-size:25px;font-weight:600;letter-spacing:-.03em}
+.brand svg{width:42px;height:42px}
+h1{position:absolute;left:68px;top:156px;max-width:570px;font-size:60px;line-height:1.02;font-weight:550;letter-spacing:-.045em}
+p{position:absolute;left:68px;top:360px;max-width:540px;font-size:22px;line-height:1.45;color:#4d5666;letter-spacing:-.01em}
+.meta{position:absolute;left:68px;top:468px;display:flex;align-items:center;gap:14px}
+.btn{display:flex;align-items:center;gap:14px;height:54px;padding:0 8px 0 24px;border-radius:999px;background:#0f131a;color:#fff;font-size:19px;font-weight:500}
+.btn i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#1e40e6;color:#fff}
+.glaze{height:54px;display:inline-flex;align-items:center;padding:0 20px;border-radius:999px;border:1px solid #dfe4ec;background:#fff;color:#1835bf;font-size:18px;font-weight:550}
+.card{position:absolute;right:74px;top:138px;width:376px;border:1px solid rgba(255,255,255,0.28);border-radius:20px;background:rgba(14,17,23,0.78);color:#f3f5f8;backdrop-filter:blur(18px);box-shadow:0 30px 64px -20px #030818cc;overflow:hidden}
+.bar{display:flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-bottom:1px solid rgba(255,255,255,0.12);font-size:14px;color:#9aa4b5}
+.bar b{width:9px;height:9px;border-radius:50%;background:#4b5568}
 .bar span{margin-left:8px}
 ol{list-style:none;padding:20px 22px;display:grid;gap:15px}
-li{display:grid;grid-template-columns:22px 1fr;gap:12px;align-items:start;font-size:16px;line-height:1.3}
-li i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#e7f1ff;color:#1f49d6;font-style:normal;font-size:12px;font-weight:700}
-li small{display:block;font-size:13.5px;color:#6b6b6b;margin-top:2px}
-li.ok i{background:#1f49d6;color:#fff}
+li{display:grid;grid-template-columns:24px 1fr;gap:12px;align-items:start;font-size:16px;line-height:1.3}
+li i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#1a2d5a;color:#9bc0ff;font-style:normal;font-size:12px;font-weight:700}
+li small{display:block;font-size:13.5px;color:#9aa4b5;margin-top:2px}
+li.ok i{background:#2445e6;color:#fff}
 </style></head><body>
-<div class="brand"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#b5d5ff"/><path d="M7 7h18v5H12v13H7V7Z" fill="#152e50"/><path d="M16 16h9v9h-9v-5h4v-4Z" fill="#152e50"/></svg>Design Skill</div>
-<h1>Give the design<em>a little more thought.</em></h1>
-<p>A frontend design skill for AI coding assistants.</p>
-<div class="btn">Install Design Skill<i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></div>
+<div class="brand"><svg viewBox="0 0 32 32" fill="none"><defs><linearGradient id="og-bg" x1="2" y1="2" x2="30" y2="30" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#2a52ff"/><stop offset="100%" stop-color="#1429a3"/></linearGradient></defs><rect width="32" height="32" rx="8.5" fill="url(#og-bg)"/><path d="M9.5 9.5H16.25C20.116 9.5 23 12.268 23 16C23 19.732 20.116 22.5 16.25 22.5H9.5V9.5Z" stroke="#fff" stroke-width="2.35" stroke-linejoin="round"/><circle cx="15.5" cy="16" r="2.6" fill="#9bc0ff"/></svg>Design Skill</div>
+<h1>Give your coding assistant real design judgment.</h1>
+<p>Open-source frontend design skill paired with Glaze UI components.</p>
+<div class="meta">
+  <div class="btn">Install Design Skill<i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></div>
+  <div class="glaze">+ glazeui.xyz</div>
+</div>
 <div class="art"><div id="shader"></div></div>
 <div class="card">
- <div class="bar"><b></b><b></b><b></b><span>assistant session</span></div>
+ <div class="bar"><b></b><b></b><b></b><span>design-skill session</span></div>
  <ol>
-  <li><i>1</i><div>Understand<small>SKILL.md routes the work</small></div></li>
+  <li><i>1</i><div>Understand<small>SKILL.md routes focused guides</small></div></li>
   <li><i>2</i><div>Compose<small>3 directions compared</small></div></li>
-  <li><i>3</i><div>Build<small>every state, real content</small></div></li>
-  <li class="ok"><i>✓</i><div>Verify<small>keyboard · 320px · contrast</small></div></li>
+  <li><i>3</i><div>Build<small>real states + Glaze UI finishes</small></div></li>
+  <li class="ok"><i>✓</i><div>Verify<small>keyboard, 320px and contrast</small></div></li>
  </ol>
 </div>
 <script type="module">
 import { ShaderMount, ditheringFragmentShader, getShaderColorFromString, DitheringShapes, DitheringTypes, ShaderFitOptions } from "/node_modules/@paper-design/shaders/dist/index.js";
 const el = document.getElementById("shader");
 new ShaderMount(el, ditheringFragmentShader, {
-  u_colorBack: getShaderColorFromString("#0f1d38"),
-  u_colorFront: getShaderColorFromString("#6f9de8"),
+  u_colorBack: getShaderColorFromString("#0b142c"),
+  u_colorFront: getShaderColorFromString("#4c78ff"),
   u_shape: DitheringShapes.warp, u_type: DitheringTypes["4x4"], u_pxSize: 3,
   u_fit: ShaderFitOptions.none, u_scale: 0.9, u_rotation: 0, u_offsetX: 0, u_offsetY: 0,
   u_originX: 0.5, u_originY: 0.5, u_worldWidth: 0, u_worldHeight: 0,

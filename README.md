@@ -33,14 +33,16 @@ Example brief: “Use Design Skill to build an operations dashboard for dispatch
 
 ## Bundle
 
-[skills/design-skill/SKILL.md](skills/design-skill/SKILL.md) is the sole installable entry point. Twenty-seven focused references cover the whole frontend job:
+[skills/design-skill/SKILL.md](skills/design-skill/SKILL.md) is the sole installable entry point. Twenty-nine focused references cover the whole frontend job:
 
 - **Direction and composition**: category playbook, style directions, landing composition, landing-page research, direction/assets, layout.
-- **Visual craft**: visual craft baseline, starter kit, typography, color, design tokens and dark mode, icons and imagery, background.
-- **Product UI**: apps, dashboards, tables and settings; forms and validation; data visualization; components.
+- **Visual craft**: visual craft baseline, starter kit, Glaze UI pairing and material finishes (`glazeui.xyz`), typography, color, design tokens and dark mode, icons and imagery, background.
+- **Product UI**: apps, dashboards, tables and settings; AI, chat and agent interfaces; forms and validation; data visualization; components.
 - **Content**: UX writing, microcopy and internationalisation.
 - **Build and behavior**: implementation, frameworks, motion, responsive, accessibility, performance.
 - **Quality**: anti-slop tells, verification and a scored audit rubric.
+
+Need production React components to pair with Design Skill? [Glaze UI](https://glazeui.xyz) (`npx shadcn@latest add sumitttt4/glazeui/glaze#main`) is our free Apache-2.0 shadcn/ui registry featuring core UI components, AI and voice components, animated icons and blocks in four finishes (Normal, Glass, Frost, Aurora).
 
 Two plain-CSS kits ship in `assets/`: `starter.css` (landing pages, with presets for twelve style directions; the thirteenth, Clean product, is the default) and `product.css` (app shell, forms, tables, status, dialogs, density modes and dark tokens). Load only relevant guidance. Root reference filenames remain compatibility pointers.
 

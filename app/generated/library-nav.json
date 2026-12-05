@@ -152,6 +152,10 @@
       [
         "keep-it-honest",
         "Keep it honest"
+      ],
+      [
+        "structure-public-pages-for-search-and-answer-engines-seo-and-aeo",
+        "Structure public pages for search and answer engines (SEO and AEO)"
       ]
     ]
   },
@@ -305,6 +309,35 @@
     ]
   },
   {
+    "slug": "library/glaze-ui",
+    "title": "Glaze UI component pairing and material finishes",
+    "group": "Visual craft",
+    "description": "Load when building a React, Tailwind CSS and shadcn/ui interface that does not already have an established component library, or when the user asks for Glaze UI (https://glazeui.xyz).",
+    "file": "skills/design-skill/references/glaze-ui.md",
+    "sections": [
+      [
+        "respect-existing-systems-first",
+        "Respect existing systems first"
+      ],
+      [
+        "install-only-what-the-interface-needs",
+        "Install only what the interface needs"
+      ],
+      [
+        "component-inventory",
+        "Component inventory"
+      ],
+      [
+        "choose-one-material-finish-on-purpose",
+        "Choose one material finish on purpose"
+      ],
+      [
+        "map-your-brand-tokens-onto-glaze",
+        "Map your brand tokens onto Glaze"
+      ]
+    ]
+  },
+  {
     "slug": "library/typography-rules",
     "title": "Typography",
     "group": "Visual craft",
@@ -451,6 +484,39 @@
       [
         "5-product-craft-checklist",
         "5. Product craft checklist"
+      ]
+    ]
+  },
+  {
+    "slug": "library/ai-interfaces",
+    "title": "AI, chat and agentic interface patterns",
+    "group": "Product UI",
+    "description": "Load when building AI assistants, chat workspaces, copilot sidebars, voice interfaces, prompt composers or agentic workflows.",
+    "file": "skills/design-skill/references/ai-interfaces.md",
+    "sections": [
+      [
+        "respect-the-user-39-s-scroll-position-during-streaming",
+        "Respect the user&#39;s scroll position during streaming"
+      ],
+      [
+        "make-agent-state-legible-without-overwhelming-the-transcript",
+        "Make agent state legible without overwhelming the transcript"
+      ],
+      [
+        "design-composers-for-real-input-interruption-and-recovery",
+        "Design composers for real input, interruption and recovery"
+      ],
+      [
+        "show-context-budgets-and-voice-states-honestly",
+        "Show context budgets and voice states honestly"
+      ],
+      [
+        "starter-primitives-with-glaze-ui",
+        "Starter primitives with Glaze UI"
+      ],
+      [
+        "ai-interface-verification-checklist",
+        "AI interface verification checklist"
       ]
     ]
   },

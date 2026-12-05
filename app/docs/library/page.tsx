@@ -1,10 +1,14 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { groupId, libraryGroups, libraryIndex, libraryPages } from "../navigation";
-export const metadata = {
+
+export const metadata: Metadata = {
   title: libraryIndex.title,
   description: libraryIndex.description,
+  alternates: { canonical: "/docs/library" },
 };
+
 export default function Library() {
   return (
     <>

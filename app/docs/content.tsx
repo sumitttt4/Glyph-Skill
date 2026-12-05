@@ -397,12 +397,14 @@ export function DocContent({ slug }: { slug: string }) {
           </Section>
           <Section id="components" title="Pair with Glaze components">
             <p>
-              Design Skill decides what to build; it does not ship a component
-              library. If your project has none, <a href="https://glazeui.xyz">Glaze</a>{" "}
-              is a free shadcn/ui registry from the same author: refined UI
-              components, AI and voice components, animated icons and blocks, in
-              solid or glass materials. It is optional, and an existing design
-              system always comes first.
+              Design Skill decides what to build; it does not force a component
+              library. When your project has none,{" "}
+              <a href="https://glazeui.xyz">Glaze UI</a> is a free Apache-2.0
+              shadcn/ui registry from the same author: ~65 refined UI components,
+              ~26 AI and voice primitives, ~65 animated icons and ~12 blocks in
+              four finishes (Normal, Glass, Frost and Aurora). See the bundled{" "}
+              <Link href="/docs/library/glaze-ui">glaze-ui.md</Link> reference
+              for full pairing guidance. An existing design system always comes first.
             </p>
             <CopyCode
               label="Add Glaze theme and materials"
@@ -526,9 +528,10 @@ export function DocContent({ slug }: { slug: string }) {
               dependencies or affiliations. No library artwork is bundled.
             </p>
             <p>
-              The website uses Plus Jakarta Sans and Source Serif 4, and the
-              social image uses DM Sans, all under the SIL Open Font License.
-              Visuals are rendered with Paper Shaders (Apache 2.0). The logo is
+              The website uses Geist, Geist Mono and Source Serif 4 under open font
+              licenses. Visuals are rendered with Paper Shaders (Apache 2.0), and the
+              sister component showcase highlights{" "}
+              <a href="https://glazeui.xyz">Glaze UI</a> (Apache 2.0). The logo is
               original vector artwork created for this project.
             </p>
           </Section>

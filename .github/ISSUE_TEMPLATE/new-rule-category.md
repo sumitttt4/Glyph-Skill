@@ -12,7 +12,7 @@ assignees: ""
 
 ## Anti-Patterns It Addresses
 
-<!-- List the specific AI-generated design problems this rule category would prevent. Be concrete — reference actual AI output you've seen. -->
+<!-- List the specific AI-generated design problems this rule category would prevent. Be concrete: reference actual AI output you've seen. -->
 
 1. 
 2. 
@@ -38,4 +38,4 @@ assignees: ""
 
 ## Additional Context
 
-<!-- Screenshots, prompt examples, links to bad AI output — anything that helps illustrate the problem. -->
+<!-- Screenshots, prompt examples, links to bad AI output, or anything that helps illustrate the problem. -->

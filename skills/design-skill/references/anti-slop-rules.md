@@ -51,3 +51,5 @@ None of these is banned. Each is a default that appears when nobody decided. If 
 | Dark mode made by inverting light mode | Designed dark tokens ([design tokens](design-tokens.md)) |
 | Lorem ipsum, "Feature one", "John Doe" | Real copy and realistic sample data |
 | Hand-drawn SVG "illustrations" of real objects | Product UI, licensed photography or a generative field |
+| Em dashes in every headline, subtitle and metadata string | Periods, colons or commas for clean, human cadence ([UX writing](ux-writing.md)) |
+| Tilted floating status pills scattered around a hero card | Let the live interface frame carry the proof without sticker clutter |

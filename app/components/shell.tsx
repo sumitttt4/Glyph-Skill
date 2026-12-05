@@ -1,8 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { ThemeControl } from "./controls";
-import { GitHubStarsButton } from "./github-stars";
-
+import { GitHubStars } from "./github-stars";
 export function Brand() {
   return (
     <Link className="brand" href="/" aria-label="Design Skill home">
@@ -13,7 +12,6 @@ export function Brand() {
     </Link>
   );
 }
-
 export function Header({
   docs = false,
   search,
@@ -30,10 +28,7 @@ export function Header({
         <Brand />
         <nav aria-label="Main">
           <Link href="/#workflow" className="how-link">
-            Workflow
-          </Link>
-          <Link href="/#glaze" className="how-link">
-            Glaze UI
+            How it works
           </Link>
           <Link href="/#examples" className="how-link">
             Examples
@@ -41,66 +36,39 @@ export function Header({
           <Link href="/docs" aria-current={docs ? "page" : undefined}>
             Docs
           </Link>
+          <a
+            className="github-link"
+            href="https://github.com/sumitttt4/Glyph-Skill"
+          >
+            GitHub <GitHubStars />
+          </a>
         </nav>
         {search}
-        <div className="header-end">
-          <GitHubStarsButton variant="header" />
-          <ThemeControl />
-        </div>
+        <ThemeControl />
       </header>
     </>
   );
 }
-
 export function Footer() {
   return (
     <footer className="site-footer">
-      <div className="footer-inner">
-        <div className="footer-brand">
-          <Brand />
-          <p>
-            Open-source frontend design judgment for AI coding assistants.
-            Understand the product, pick a direction, build working states and
-            verify real renders.
-          </p>
-          <small>MIT License. Plain Markdown, zero API keys.</small>
-        </div>
-
-        <div className="footer-cols">
-          <div>
-            <h3>Design Skill</h3>
-            <Link href="/#workflow">Four-stage workflow</Link>
-            <Link href="/#examples">Live examples</Link>
-            <Link href="/#faq">Frequently asked questions</Link>
-            <Link href="/docs">Documentation</Link>
-            <Link href="/docs/library">Skill library</Link>
-          </div>
-          <div>
-            <h3>Ecosystem</h3>
-            <a href="https://glazeui.xyz" target="_blank" rel="noopener noreferrer">
-              Glaze UI components <ArrowUpRight size={13} />
-            </a>
-            <a href="https://glazeui.xyz/components" target="_blank" rel="noopener noreferrer">
-              Glaze live previews <ArrowUpRight size={13} />
-            </a>
-            <a href="https://github.com/sumitttt4/Glyph-Skill" target="_blank" rel="noopener noreferrer">
-              GitHub repository <ArrowUpRight size={13} />
-            </a>
-            <Link href="/llms.txt">llms.txt for agents</Link>
-          </div>
-          <div>
-            <h3>Author</h3>
-            <a href="https://sumit-pfp.vercel.app/" target="_blank" rel="noopener noreferrer">
-              Sumit Sharma <ArrowUpRight size={13} />
-            </a>
-            <a href="https://x.com/sumitthq" target="_blank" rel="noopener noreferrer">
-              @sumitthq on X <ArrowUpRight size={13} />
-            </a>
-            <a href="https://github.com/sumitttt4/glazeui" target="_blank" rel="noopener noreferrer">
-              Glaze UI on GitHub <ArrowUpRight size={13} />
-            </a>
-          </div>
-        </div>
+      <div>
+        <Brand />
+        <p>Better decisions. More considered interfaces.</p>
+      </div>
+      <div>
+        <a href="https://sumit-pfp.vercel.app/">
+          Built by Sumit Sharma <ArrowUpRight size={13} />
+        </a>
+        <a href="https://x.com/sumitthq">
+          @sumitthq <ArrowUpRight size={13} />
+        </a>
+        <a href="https://glazeui.xyz">
+          Glaze UI components <ArrowUpRight size={13} />
+        </a>
+        <Link href="/docs">Documentation</Link>
+        <Link href="/llms.txt">llms.txt</Link>
+        <small>Open source · MIT</small>
       </div>
     </footer>
   );

@@ -16,17 +16,14 @@ export function ThemeControl() {
   }
   return (
     <button
+      type="button"
       className="theme-toggle"
-      aria-label="Dark mode"
+      aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
       aria-pressed={dark}
       title={dark ? "Switch to light mode" : "Switch to dark mode"}
       onClick={toggle}
     >
-      <span className="toggle-track">
-        <span className="toggle-thumb">
-          {dark ? <Moon size={12} /> : <Sun size={12} />}
-        </span>
-      </span>
+      {dark ? <Sun size={16} aria-hidden="true" /> : <Moon size={16} aria-hidden="true" />}
     </button>
   );
 }
@@ -80,5 +77,33 @@ export function CopyCode({
         </p>
       )}
     </div>
+  );
+}
+export function CopyInline({ text }: { text: string }) {
+  const [copied, setCopied] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
+  async function copy() {
+    if (timer.current) clearTimeout(timer.current);
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+      timer.current = setTimeout(() => setCopied(false), 2500);
+    } catch {}
+  }
+  return (
+    <button
+      type="button"
+      className="copy-inline"
+      onClick={copy}
+      aria-label={`Copy ${text}`}
+    >
+      <span className="copy-prompt" aria-hidden="true">$</span>
+      <code>{text}</code>
+      <span className="copy-icon" aria-hidden="true">
+        {copied ? <Check size={14} /> : <Copy size={14} />}
+      </span>
+      <span className="sr-only" role="status">{copied ? "Copied" : ""}</span>
+    </button>
   );
 }

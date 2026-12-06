@@ -70,16 +70,10 @@
 }
 * {
   box-sizing: border-box;
-  scrollbar-width: thin;
-  scrollbar-color: var(--strong-line) transparent;
+  scrollbar-width: none;
 }
 *::-webkit-scrollbar {
-  width: 5px;
-  height: 5px;
-}
-*::-webkit-scrollbar-thumb {
-  background: var(--strong-line);
-  border-radius: 8px;
+  display: none;
 }
 html {
   scroll-padding-top: 0;
@@ -246,42 +240,44 @@ td code {
 .site-header nav a[aria-current] {
   color: var(--accent-ink);
 }
+.header-end {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.header-end .github-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 6px 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--ink);
+  transition: border-color 140ms ease-out, background-color 140ms ease-out;
+}
+.header-end .github-link:hover {
+  border-color: var(--strong-line);
+  background: var(--raised);
+}
 .theme-toggle {
-  width: 60px;
-  height: 44px;
+  width: 36px;
+  height: 36px;
   display: grid;
   place-items: center;
-  border: 0;
-  border-left: 1px solid var(--line);
-  padding-left: 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  padding: 0;
+  transition: border-color 140ms ease-out, color 140ms ease-out, background-color 140ms ease-out;
 }
 .theme-toggle:hover {
-  background: none;
-}
-.toggle-track {
-  display: block;
-  position: relative;
-  width: 46px;
-  height: 26px;
-  border: 1px solid var(--strong-line);
+  border-color: var(--strong-line);
   background: var(--raised);
-  border-radius: 20px;
-}
-.toggle-thumb {
-  position: absolute;
-  left: 3px;
-  top: 3px;
-  width: 18px;
-  height: 18px;
-  background: var(--ink);
-  color: var(--bg);
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  transition: transform 180ms ease-out;
-}
-.theme-toggle[aria-pressed="true"] .toggle-thumb {
-  transform: translateX(20px);
+  color: var(--ink);
 }
 .s2 .tree-stage i {
   background: var(--step-2);
@@ -410,9 +406,8 @@ td code {
   border-radius: 4px;
 }
 .docs-header .theme-toggle {
-  padding-left: 0;
-  border: 0;
-  width: 46px;
+  width: 36px;
+  height: 36px;
 }
 .docs-layout {
   display: grid;

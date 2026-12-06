@@ -39,15 +39,19 @@ export function Header({
           <Link href="/docs" aria-current={docs ? "page" : undefined}>
             Docs
           </Link>
+        </nav>
+        {search}
+        <div className="header-end">
           <a
             className="github-link"
             href="https://github.com/sumitttt4/Glyph-Skill"
+            target="_blank"
+            rel="noopener noreferrer"
           >
             GitHub <GitHubStars />
           </a>
-        </nav>
-        {search}
-        <ThemeControl />
+          <ThemeControl />
+        </div>
       </header>
     </>
   );

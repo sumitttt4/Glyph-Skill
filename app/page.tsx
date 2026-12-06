@@ -1,21 +1,11 @@
 import Link from "next/link";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Compass,
-  FileText,
-  Folder,
-  Hammer,
-  LayoutGrid,
-  ScanSearch,
-} from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
+import "@fontsource-variable/inter/opsz.css";
 import { Header, Footer } from "./components/shell";
-import { CopyCode } from "./components/controls";
-import { Walkthrough } from "./components/walkthrough";
-import { HeroSession } from "./components/hero-session";
-import { GlazeShowcase } from "./components/glaze-showcase";
-import { GitHubStars } from "./components/github-stars";
-import { HeroShader, StageShader } from "./components/shaders";
+import { CopyCode, CopyInline } from "./components/controls";
+import { SkillWindow } from "./components/skill-window";
+import { DitherCard } from "./components/dither-card";
+import { CtaShader, HeroShader } from "./components/shaders";
 import { examples } from "./examples/data";
 import libraryNav from "./generated/library-nav.json";
 import "./landing.css";
@@ -25,70 +15,22 @@ const glazeInstall = "npx shadcn@latest add sumitttt4/glazeui/glaze#main";
 const referenceCount = libraryNav.filter((x) => x.file.includes("/references/")).length;
 const kitCount = libraryNav.filter((x) => x.file.endsWith(".css")).length;
 
-const stages = [
-  {
-    Icon: Compass,
-    title: "Understand & choose",
-    text: "Inspect the existing UI, find the primary task and compare meaningfully different compositions.",
-    files: ["category-playbook", "style-directions", "landing-composition", "product-ui"],
-  },
-  {
-    Icon: LayoutGrid,
-    title: "Compose & express",
-    text: "Write real copy first, resolve hierarchy and density, and choose what carries personality.",
-    files: ["ux-writing", "visual-craft", "starter-kit", "glaze-ui", "design-tokens"],
-  },
-  {
-    Icon: Hammer,
-    title: "Build & interact",
-    text: "Use the project's actual stack. Implement every state, then add motion only where it explains.",
-    files: ["implementation", "ai-interfaces", "forms", "data-visualization", "motion-rules"],
-  },
-  {
-    Icon: ScanSearch,
-    title: "Verify & revise",
-    text: "Inspect real renders, keyboard navigation and 320px screens. Report what passed and what remains a risk.",
-    files: ["accessibility-rules", "responsive-rules", "performance", "verification", "audit-rubric"],
-  },
-];
-
-const defaults = [
-  ["Dashboard", "Four KPI cards across the top", "Lead with the queue that needs a decision"],
-  ["Landing page", "Centered hero, three feature cards", "Section order driven by the visitor's questions"],
-  ["Components", "Hand-rolled controls with uneven focus", "Existing system first, or Glaze UI (glazeui.xyz) with mapped tokens"],
-  ["Copy & voice", "Superlatives and em-dash-heavy filler", "Specific claims, active verbs and clean punctuation"],
-  ["Color", "One accent painted on everything", "Distinct roles for action, status, category and glass depth"],
-  ["Motion", "Every section fades in on scroll", "Animate only what explains, transitions or confirms"],
-  ["Done", "It builds, so it ships", "Renders checked at 320px, keyboard and failure states"],
-];
-
-const requests = [
-  ["/design-skill design", "Compare directions and return implementation-ready decisions."],
-  ["/design-skill audit", "Inspect the rendered UI and report concrete, observed fixes."],
-  ["/design-skill vibe", "Write one complete implementation prompt for the build."],
-  ["/design-skill prompt", "Turn approved decisions into reusable project rules."],
-];
-
 const faqs = [
   [
     "What is Design Skill?",
-    `A free, MIT-licensed frontend design skill for AI coding assistants: one SKILL.md entry point, ${referenceCount} focused Markdown references and ${kitCount} CSS kits. It guides the assistant from brief and visual direction to working UI states and verified renders.`,
+    `A free, MIT-licensed frontend design skill for AI coding assistants: one SKILL.md entry point, ${referenceCount} focused Markdown references and ${kitCount} CSS kits guiding assistants from brief to verified renders.`,
   ],
   [
-    "How do I install it?",
-    "Run npx skills add sumitttt4/Glyph-Skill in your project and select design-skill. You can also copy skills/design-skill directly into your agent's skills folder. No API key or background service is required.",
-  ],
-  [
-    "How does Design Skill work with Glaze UI?",
-    "Design Skill guides composition, typography, layout, copy and verification. Glaze UI (glazeui.xyz) is a free Apache-2.0 shadcn/ui registry from the same author with UI, AI and voice components in Normal, Glass, Frost and Aurora finishes. The bundled glaze-ui.md reference tells your assistant when and how to pair them.",
+    "How does it work with Glaze UI?",
+    "Design Skill guides composition, typography, copy and verification. Glaze UI (glazeui.xyz) is a free Apache-2.0 shadcn/ui registry from the same author with UI, AI and voice components in Normal, Glass, Frost and Aurora finishes.",
   ],
   [
     "Does it force one aesthetic or template?",
-    "No. An existing brand always comes first. Greenfield projects choose from thirteen style directions, five hero patterns and product density modes matched to the product and audience.",
+    "No. An existing brand always comes first. New projects choose from thirteen style directions, five hero patterns and product density modes matched to the audience and task.",
   ],
   [
-    "Which AI coding assistants work with it?",
-    "Any assistant that reads Markdown skills or project instructions, including Claude Code, Cursor, Windsurf, Codex and Antigravity. Agents can also read the index at https://designskill.site/llms.txt.",
+    "Which AI coding assistants support it?",
+    "Any assistant that reads Markdown skills or project instructions, including Claude Code, Cursor, Windsurf, Codex and Antigravity. Agents can also read https://designskill.site/llms.txt directly.",
   ],
 ];
 
@@ -132,51 +74,6 @@ const structuredData = {
   ],
 };
 
-function Chapter({
-  id,
-  index,
-  name,
-  note,
-  title,
-  subtitle,
-  description,
-  cta,
-  children,
-}: {
-  id: string;
-  index: string;
-  name: string;
-  note?: string;
-  title: string;
-  subtitle: string;
-  description?: string;
-  cta?: React.ReactNode;
-  children: React.ReactNode;
-}) {
-  return (
-    <section id={id} className="chapter wrap">
-      <div className="chapter-head">
-        <div className="chapter-marker">
-          <p>
-            <span>{index}</span>
-            {name}
-          </p>
-          {note ? <p className="chapter-note">{note}</p> : null}
-        </div>
-        <div className="chapter-copy">
-          <h2>
-            {title}
-            <span>{subtitle}</span>
-          </h2>
-          {description ? <p className="chapter-desc">{description}</p> : null}
-          {cta ? <div className="chapter-cta">{cta}</div> : null}
-        </div>
-      </div>
-      <div className="chapter-body">{children}</div>
-    </section>
-  );
-}
-
 export default function Home() {
   return (
     <>
@@ -186,365 +83,307 @@ export default function Home() {
       />
       <Header />
       <main id="main" className="landing">
-        <section className="hero wrap">
-          <div className="hero-top">
-            <div className="hero-title-col">
-              <h1>
-                Meet Design Skill
-                <span>Frontend design judgment for AI coding assistants.</span>
-              </h1>
-              <div className="hero-actions">
-                <Link className="p-btn p-btn-solid" href="#install">
-                  Install Design Skill <ArrowRight size={15} />
-                </Link>
-                <Link className="p-btn p-btn-ghost" href="/docs">
-                  Read the docs <ArrowUpRight size={15} />
+        <section className="l-hero">
+          <div className="l-wrap">
+            <a
+              className="l-pill"
+              href="https://glazeui.xyz"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <b>Open source</b> Paired with Glaze UI at glazeui.xyz <ArrowRight size={13} />
+            </a>
+            <h1 className="l-display">
+              Give your coding assistant real design judgment.
+            </h1>
+            <p className="l-lede">
+              One Markdown entry point and {referenceCount} focused guides that help
+              coding assistants choose a direction, pair with{" "}
+              <a href="https://glazeui.xyz" target="_blank" rel="noopener noreferrer">
+                Glaze UI
+              </a>{" "}
+              components, build working states and verify real renders.
+            </p>
+            <div className="l-actions">
+              <Link className="l-btn l-btn-primary l-btn-lg" href="/docs">
+                Read the docs <ArrowUpRight size={15} />
+              </Link>
+              <CopyInline text={install} />
+            </div>
+            <p className="l-proof">
+              MIT licensed · {referenceCount} focused guides · 160+ Glaze UI components · zero API keys
+            </p>
+
+            <div className="l-frame l-hero-frame">
+              <div className="l-frame-art" aria-hidden="true">
+                <HeroShader />
+              </div>
+              <SkillWindow />
+            </div>
+          </div>
+        </section>
+
+        <section id="glaze" className="l-section">
+          <div className="l-wrap">
+            <div className="l-head">
+              <span className="l-eyebrow">What you get</span>
+              <h2 className="l-h2">Better decisions, paired with real components.</h2>
+              <p>
+                Rules clear the boilerplate. Your assistant spends its tokens on
+                product fit, real content and verified craft.
+              </p>
+            </div>
+
+            <div className="l-bento">
+              <DitherCard className="l-card l-span-7" shapeIndex={0}>
+                <div className="l-card-visual l-v-match">
+                  {[
+                    ["Landing brief", "landing-composition.md", "5 heroes"],
+                    ["React + Tailwind", "glaze-ui.md · glazeui.xyz", "160+ parts"],
+                    ["AI chat / agent", "ai-interfaces.md", "Streaming"],
+                  ].map(([a, b, tag]) => (
+                    <div key={a} className="l-match">
+                      <span>{a}</span>
+                      <i />
+                      <span>{b}</span>
+                      <b>{tag}</b>
+                    </div>
+                  ))}
+                </div>
+                <div className="l-card-body">
+                  <h3>Selective routing, never a bloated prompt</h3>
+                  <p>
+                    SKILL.md loads only the references a task needs instead of
+                    dumping every rule into context.
+                  </p>
+                </div>
+              </DitherCard>
+
+              <DitherCard className="l-card l-span-5" shapeIndex={1}>
+                <div className="l-card-visual l-v-glaze">
+                  {[
+                    ["Normal", "Opaque crisp surfaces"],
+                    ["Glass", "Smoky translucent layers"],
+                    ["Frost", "Clear frosted panels"],
+                    ["Aurora", "Frost over moving light"],
+                  ].map(([name, desc]) => (
+                    <div key={name}>
+                      <span>{name}</span>
+                      <em>{desc}</em>
+                    </div>
+                  ))}
+                </div>
+                <div className="l-card-body">
+                  <h3>
+                    Paired with{" "}
+                    <a href="https://glazeui.xyz" target="_blank" rel="noopener noreferrer">
+                      Glaze UI <ArrowUpRight size={15} />
+                    </a>
+                  </h3>
+                  <p>
+                    Free Apache-2.0 shadcn/ui registry from the same author: UI,
+                    AI &amp; voice components in four switchable finishes.
+                  </p>
+                </div>
+              </DitherCard>
+
+              <DitherCard className="l-card l-span-5" shapeIndex={2}>
+                <div className="l-card-visual l-v-modes">
+                  {[
+                    ["/design-skill design", "Compare directions"],
+                    ["/design-skill audit", "Observed UI fixes"],
+                    ["/design-skill vibe", "Full build prompt"],
+                    ["/design-skill prompt", "Reusable project rules"],
+                  ].map(([cmd, note]) => (
+                    <div key={cmd}>
+                      <code>{cmd}</code>
+                      <span>{note}</span>
+                    </div>
+                  ))}
+                </div>
+                <div className="l-card-body">
+                  <h3>Four request modes or plain language</h3>
+                  <p>
+                    Conventions your coding assistant understands out of the box,
+                    shipped as readable Markdown.
+                  </p>
+                </div>
+              </DitherCard>
+
+              <DitherCard className="l-card l-span-7" shapeIndex={3}>
+                <div className="l-card-visual l-v-check">
+                  {[
+                    ["Desktop & 320px mobile reflow", true],
+                    ["WCAG AA contrast in light & dark", true],
+                    ["Keyboard order & visible focus", true],
+                    ["Loading, empty & error states", false],
+                  ].map(([label, done]) => (
+                    <div key={label as string} className={done ? "is-done" : ""}>
+                      <i>{done && <Check size={11} strokeWidth={3} />}</i>
+                      {label}
+                    </div>
+                  ))}
+                </div>
+                <div className="l-card-body">
+                  <h3>Verification built into the workflow</h3>
+                  <p>
+                    A green build is not a finished UI. The skill checks actual
+                    renders, states and accessibility before handing off.
+                  </p>
+                </div>
+              </DitherCard>
+            </div>
+          </div>
+        </section>
+
+        <section id="examples" className="l-section">
+          <div className="l-wrap">
+            <div className="l-head">
+              <span className="l-eyebrow">Built with Design Skill</span>
+              <h2 className="l-h2">Three products. One craft baseline.</h2>
+              <p>
+                Each page followed the Design Skill workflow from brief to
+                verified render. Open any example to inspect the decisions behind it.
+              </p>
+            </div>
+            <div className="l-showcase">
+              {examples.map((e, i) => (
+                <article key={e.slug} className="l-show-card">
+                  <Link
+                    className="l-show-shot"
+                    href={`/examples/${e.slug}`}
+                    tabIndex={-1}
+                    aria-hidden="true"
+                  >
+                    <span className="l-show-chrome">
+                      <i />
+                      <i />
+                      <i />
+                      <span>{e.name.toLowerCase().replace(/ /g, "")}.example</span>
+                    </span>
+                    <img
+                      src={`/examples/${e.slug}${i === 0 ? "-tall" : ""}.webp`}
+                      alt=""
+                      width={i === 0 ? 1000 : 1200}
+                      height={i === 0 ? 1094 : 800}
+                      loading="lazy"
+                    />
+                  </Link>
+                  <div className="l-show-body">
+                    <span className="l-show-kind">{e.kind}</span>
+                    <h3>
+                      <Link href={`/examples/${e.slug}`}>{e.name}</Link>
+                    </h3>
+                    <p>{e.chosen}</p>
+                    <div className="l-show-links">
+                      <Link href={`/examples/${e.slug}`}>
+                        Open example <ArrowUpRight size={14} />
+                      </Link>
+                      <Link href={`/examples/${e.slug}#design-notes`}>Design notes</Link>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+            <div className="l-more-grid">
+              <Link className="l-more" href="/examples/directions">
+                <span>
+                  <b>One kit, thirteen directions.</b> Same starter kit styled across
+                  thirteen distinct visual directions.
+                </span>
+                <ArrowRight size={16} />
+              </Link>
+              <Link className="l-more" href="/examples/console">
+                <span>
+                  <b>Not just landing pages.</b> Relay dispatch console with shell,
+                  queue, filters, density and Undo.
+                </span>
+                <ArrowRight size={16} />
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        <section id="workflow" className="l-section">
+          <div className="l-wrap">
+            <div className="l-head">
+              <span className="l-eyebrow">How it works</span>
+              <h2 className="l-h2">Three steps, any stack.</h2>
+              <p>
+                Works with Claude Code, Cursor, Windsurf, Codex and Antigravity,
+                or directly via <Link href="/llms">/llms</Link>.
+              </p>
+            </div>
+            <ol className="l-steps">
+              {[
+                [
+                  "Install",
+                  "Run npx skills add sumitttt4/Glyph-Skill. Add Glaze UI if your React project needs components.",
+                ],
+                [
+                  "Compose",
+                  "Share the product, audience and real content. The assistant loads only the guides that fit.",
+                ],
+                [
+                  "Verify",
+                  "Inspect real desktop and 320px renders, keyboard navigation, contrast and edge states.",
+                ],
+              ].map(([t, d], i) => (
+                <DitherCard as="li" key={t} shapeIndex={i}>
+                  <span>{i + 1}</span>
+                  <h3>{t}</h3>
+                  <p>{d}</p>
+                </DitherCard>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        <section id="faq" className="l-section">
+          <div className="l-wrap">
+            <div className="l-head">
+              <h2 className="l-h2">Questions</h2>
+            </div>
+            <div className="l-faq">
+              {faqs.map(([q, a]) => (
+                <details key={q}>
+                  <summary>{q}</summary>
+                  <p>{a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="install" className="l-section l-cta-wrap">
+          <div className="l-wrap">
+            <div className="l-cta">
+              <div className="l-frame-art l-cta-art" aria-hidden="true">
+                <CtaShader />
+              </div>
+              <h2 className="l-h2">Give your next build a little more thought.</h2>
+              <p className="l-lede">
+                Install Design Skill in one command, and pair with Glaze UI whenever
+                you need free React and shadcn/ui components.
+              </p>
+              <div className="l-cta-cmds">
+                <CopyCode label="1. Install Design Skill" text={install} />
+                <CopyCode label="2. Optional: Add Glaze UI theme" text={glazeInstall} />
+              </div>
+              <div className="l-actions">
+                <Link className="l-btn l-btn-primary l-btn-lg" href="/docs/installation">
+                  Installation guide <ArrowRight size={15} />
                 </Link>
                 <a
-                  className="p-btn p-btn-ghost"
-                  href="https://github.com/sumitttt4/Glyph-Skill"
+                  className="l-btn l-btn-secondary l-btn-lg"
+                  href="https://glazeui.xyz"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Star on GitHub <GitHubStars />
+                  Explore glazeui.xyz <ArrowUpRight size={15} />
                 </a>
               </div>
             </div>
-
-            <div className="hero-side-col">
-              <p>
-                An open-source Markdown skill bundle that teaches coding
-                assistants to understand the product, choose a direction, pair
-                with{" "}
-                <a href="https://glazeui.xyz" target="_blank" rel="noopener noreferrer">
-                  Glaze UI
-                </a>{" "}
-                components, build every UI state and verify rendered screens.
-              </p>
-              <div className="hero-install">
-                <CopyCode label="Install via skills CLI" text={install} />
-              </div>
-            </div>
-          </div>
-
-          <div className="scene hero-scene">
-            <div className="scene-art" aria-hidden="true">
-              <HeroShader />
-            </div>
-            <HeroSession />
-          </div>
-
-          <dl className="facts" aria-label="Skill bundle overview">
-            <div>
-              <dt>1</dt>
-              <dd>
-                <strong>Entry point</strong>
-                <span>SKILL.md routes every task</span>
-              </dd>
-            </div>
-            <div>
-              <dt>{referenceCount}</dt>
-              <dd>
-                <strong>Focused references</strong>
-                <span>Loaded only when relevant</span>
-              </dd>
-            </div>
-            <div>
-              <dt>160+</dt>
-              <dd>
-                <strong>Glaze UI components</strong>
-                <span>Paired registry at glazeui.xyz</span>
-              </dd>
-            </div>
-            <div>
-              <dt>0</dt>
-              <dd>
-                <strong>API keys or services</strong>
-                <span>Plain MIT Markdown files</span>
-              </dd>
-            </div>
-          </dl>
-        </section>
-
-        <Chapter
-          id="glaze"
-          index="01"
-          name="Glaze UI"
-          note="glazeui.xyz"
-          title="Design Skill decides what to build."
-          subtitle="Glaze UI gives you the components."
-          description="Built by the same author on shadcn/ui, Base UI and Tailwind CSS 4. Switch finishes live below across Normal, Glass, Frost and Aurora without rewriting component markup."
-          cta={
-            <a
-              className="p-link"
-              href="https://glazeui.xyz"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Explore glazeui.xyz <ArrowUpRight size={15} />
-            </a>
-          }
-        >
-          <GlazeShowcase />
-        </Chapter>
-
-        <Chapter
-          id="examples"
-          index="02"
-          name="Built with it"
-          note="Three products"
-          title="Three products."
-          subtitle="One craft baseline."
-          description="Each page followed the Design Skill workflow from brief to verified render. Open any example to inspect the decisions and tradeoffs behind it."
-        >
-          <div className="showcase">
-            {examples.map((e, i) => (
-              <article key={e.slug} className="show-card">
-                <Link
-                  className="show-shot"
-                  href={`/examples/${e.slug}`}
-                  tabIndex={-1}
-                  aria-hidden="true"
-                >
-                  <span className="show-chrome">
-                    <i />
-                    <i />
-                    <i />
-                    <span>{e.name.toLowerCase().replace(/ /g, "")}.example</span>
-                  </span>
-                  <img
-                    src={`/examples/${e.slug}${i === 0 ? "-tall" : ""}.webp`}
-                    alt=""
-                    width={i === 0 ? 1000 : 1200}
-                    height={i === 0 ? 1094 : 800}
-                    loading="lazy"
-                  />
-                </Link>
-                <div className="show-body">
-                  <span className="show-kind">{e.kind}</span>
-                  <h3>
-                    <Link href={`/examples/${e.slug}`}>{e.name}</Link>
-                  </h3>
-                  <p>{e.chosen}</p>
-                  <div className="show-links">
-                    <Link href={`/examples/${e.slug}`}>
-                      Open example <ArrowUpRight size={14} />
-                    </Link>
-                    <Link href={`/examples/${e.slug}#design-notes`}>Design notes</Link>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-          <div className="show-more-grid">
-            <Link className="show-more" href="/examples/directions">
-              <span>
-                <b>One kit, thirteen directions.</b> The same starter kit styled
-                as a bakery, festival, clinic, jeweller and dev tool.
-              </span>
-              <ArrowRight size={16} />
-            </Link>
-            <Link className="show-more" href="/examples/console">
-              <span>
-                <b>Not just landing pages.</b> Relay, a dispatch console with
-                shell, queue, filters, density, dark mode and Undo.
-              </span>
-              <ArrowRight size={16} />
-            </Link>
-          </div>
-          <p className="fineprint">
-            Fictional products and sample data, designed and built with Design
-            Skill for this site.
-          </p>
-        </Chapter>
-
-        <Chapter
-          id="workflow"
-          index="03"
-          name="Workflow"
-          note="Four stages"
-          title="Four stages."
-          subtitle="Only the guidance each task needs."
-          description="Your assistant starts with one entry point and loads focused references as the work moves forward, instead of reading every rule for every task."
-        >
-          <ol className="stages">
-            {stages.map(({ Icon, title, text, files }, i) => (
-              <li key={title} className={`stage s${i + 1}`}>
-                <div className="stage-art" aria-hidden="true">
-                  <StageShader index={i} />
-                </div>
-                <div className="stage-top">
-                  <span className="stage-n">0{i + 1}</span>
-                  <Icon size={18} aria-hidden="true" />
-                </div>
-                <h3>{title}</h3>
-                <p>{text}</p>
-                <ul aria-label={`${title} references`}>
-                  {files.map((f) => (
-                    <li key={f}>
-                      <Link href={`/docs/library/${f}`}>
-                        <code>{f}.md</code>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </li>
-            ))}
-          </ol>
-        </Chapter>
-
-        <Chapter
-          id="walkthrough"
-          index="04"
-          name="Walkthrough"
-          note="Three briefs"
-          title="Different products."
-          subtitle="Different decisions."
-          description="Same skill, three briefs. Pick a scenario to see how the product task shapes the composition rather than repeating a house style."
-        >
-          <Walkthrough />
-        </Chapter>
-
-        <Chapter
-          id="defaults"
-          index="05"
-          name="Decisions"
-          note="Defaults vs craft"
-          title="Less autopilot."
-          subtitle="More intention."
-          description="Familiar patterns are allowed. Design Skill asks the assistant to choose layout, components and copy on purpose."
-        >
-          <div className="compare-wrap">
-            <table className="compare-table" aria-label="Defaults compared with Design Skill decisions">
-              <thead>
-                <tr>
-                  <th scope="col">Area</th>
-                  <th scope="col">Unconsidered default</th>
-                  <th scope="col">With a Design Skill pass</th>
-                </tr>
-              </thead>
-              <tbody>
-                {defaults.map(([area, before, after]) => (
-                  <tr key={area}>
-                    <th scope="row">{area}</th>
-                    <td className="compare-before">{before}</td>
-                    <td className="compare-after">
-                      <ArrowRight size={14} aria-hidden="true" />
-                      <span>{after}</span>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <p className="fineprint">
-            Illustrative patterns summarized from the skill&apos;s references,
-            not measured benchmark claims.
-          </p>
-        </Chapter>
-
-        <Chapter
-          id="inside"
-          index="06"
-          name="Bundle"
-          note="Plain Markdown"
-          title="Ask in plain language."
-          subtitle="Or use a request mode."
-          description="Request modes are conventions your assistant understands, not CLI commands. Everything ships as readable Markdown you can inspect and adapt."
-        >
-          <div className="inside">
-            <ul className="requests">
-              {requests.map(([name, text]) => (
-                <li key={name}>
-                  <code>{name}</code>
-                  <span>{text}</span>
-                </li>
-              ))}
-            </ul>
-            <div className="tree">
-              <div className="tree-root">
-                <Folder size={16} aria-hidden="true" /> skills/design-skill/
-              </div>
-              <div className="tree-file">
-                <FileText size={15} aria-hidden="true" />
-                <code>SKILL.md</code>
-                <span>entry router</span>
-              </div>
-              <div className="tree-file">
-                <Folder size={15} aria-hidden="true" />
-                <code>references/</code>
-                <span>{referenceCount} files (incl. glaze-ui.md)</span>
-              </div>
-              <div className="tree-file">
-                <Folder size={15} aria-hidden="true" />
-                <code>assets/</code>
-                <span>{kitCount} CSS kits, 13 directions</span>
-              </div>
-              <div className="tree-file">
-                <FileText size={15} aria-hidden="true" />
-                <code>LICENSE, THIRD_PARTY_NOTICES.md</code>
-              </div>
-              <div className="tree-actions">
-                <Link className="tree-link" href="/docs/library">
-                  Read every file in docs <ArrowRight size={15} />
-                </Link>
-                <Link className="tree-link tree-muted" href="/llms.txt">
-                  /llms.txt
-                </Link>
-              </div>
-            </div>
-          </div>
-        </Chapter>
-
-        <Chapter
-          id="faq"
-          index="07"
-          name="Questions"
-          note="FAQ"
-          title="Short answers."
-          subtitle="For developers and agents."
-        >
-          <div className="faq">
-            {faqs.map(([q, a], i) => (
-              <details key={q} open={i === 0}>
-                <summary>{q}</summary>
-                <p>{a}</p>
-              </details>
-            ))}
-          </div>
-        </Chapter>
-
-        <section id="install" className="closing wrap">
-          <div className="closing-head">
-            <h2>
-              From brief to verified UI.
-              <span>Install in one command.</span>
-            </h2>
-          </div>
-          <div className="closing-commands">
-            <CopyCode label="1. Install Design Skill" text={install} />
-            <CopyCode label="2. Optional: Add Glaze UI theme" text={glazeInstall} />
-          </div>
-          <div className="closing-links">
-            <Link className="p-btn p-btn-solid" href="/docs/installation">
-              Installation guide <ArrowRight size={15} />
-            </Link>
-            <a
-              className="p-btn p-btn-ghost"
-              href="https://glazeui.xyz"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Visit glazeui.xyz <ArrowUpRight size={15} />
-            </a>
-            <a
-              className="p-btn p-btn-ghost"
-              href="https://github.com/sumitttt4/Glyph-Skill"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              GitHub <GitHubStars />
-            </a>
           </div>
         </section>
       </main>

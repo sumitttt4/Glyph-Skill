@@ -91,7 +91,11 @@ export default function Home() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              <b>Open source</b> Paired with Glaze UI at glazeui.xyz <ArrowRight size={13} />
+              <b>Open source</b>
+              <span>
+                Paired with Glaze UI<span className="l-pill-extra"> at glazeui.xyz</span>
+              </span>
+              <ArrowRight size={13} />
             </a>
             <h1 className="l-display">
               Give your coding assistant real design judgment.

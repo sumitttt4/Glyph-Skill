@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { RotateCcw } from "lucide-react";
 const steps = [
   { kind: "read", text: "SKILL.md", note: "workflow and routing" },
-  { kind: "load", text: "direction-composition-assets.md", note: "choose" },
+  { kind: "load", text: "product-ui.md · glaze-ui.md", note: "choose & pair" },
   { kind: "load", text: "layout-rules.md · core-color-rules.md", note: "compose" },
   { kind: "decide", text: "3 compositions compared", note: "exceptions-first queue" },
   { kind: "build", text: "queue, empty, error and loading states", note: "build" },
@@ -18,6 +18,7 @@ export function HeroSession() {
   const [shown, setShown] = useState(steps.length + 1);
   const [run, setRun] = useState(0);
   useEffect(() => {
+    if (run === 0) return;
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setShown(steps.length + 1);
       return;
@@ -28,7 +29,7 @@ export function HeroSession() {
       n += 1;
       setShown(n);
       if (n > steps.length) clearInterval(id);
-    }, 620);
+    }, 460);
     return () => clearInterval(id);
   }, [run]);
   const done = shown > steps.length;

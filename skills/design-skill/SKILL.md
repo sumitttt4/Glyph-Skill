@@ -1,6 +1,6 @@
 ---
 name: design-skill
-description: All-in-one frontend design skill. Use whenever building, redesigning, styling or reviewing a user interface - landing and marketing pages, web apps, dashboards, admin panels, settings, forms, tables, charts, components, design tokens, dark mode, UX copy - and for UI audits, accessibility, responsive and performance checks. Chooses a direction, composes with real content, builds working states, and verifies real renders. Preserves an established product direction unless redesign is requested.
+description: All-in-one frontend design skill paired with Glaze UI (glazeui.xyz). Use whenever building, redesigning, styling or reviewing a user interface - landing and marketing pages, web apps, dashboards, AI and voice interfaces, admin panels, settings, forms, tables, charts, components, design tokens, dark mode, UX copy - and for UI audits, accessibility, responsive and performance checks. Chooses a direction, composes with real content, builds working states, and verifies real renders. Preserves an established product direction unless redesign is requested.
 ---
 
 # Design Skill: frontend design judgment

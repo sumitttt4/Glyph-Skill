@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const examples = ["directions", "halo", "ledgerline", "lumen", "console"];
   return [
     { url: `${site}/`, lastModified, changeFrequency: "weekly", priority: 1 },
+    { url: `${site}/llms`, lastModified, changeFrequency: "weekly", priority: 0.8 },
     { url: `${site}/llms.txt`, lastModified, changeFrequency: "weekly", priority: 0.8 },
     ...docPages.map((p) => ({
       url: site + hrefFor(p.slug),

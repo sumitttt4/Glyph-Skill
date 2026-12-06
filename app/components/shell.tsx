@@ -27,11 +27,14 @@ export function Header({
       <header className={`site-header ${docs ? "docs-header" : ""}`}>
         <Brand />
         <nav aria-label="Main">
-          <Link href="/#workflow" className="how-link">
-            How it works
+          <Link href="/#glaze" className="how-link">
+            Glaze UI
           </Link>
           <Link href="/#examples" className="how-link">
             Examples
+          </Link>
+          <Link href="/#workflow" className="how-link">
+            Workflow
           </Link>
           <Link href="/docs" aria-current={docs ? "page" : undefined}>
             Docs

@@ -25,10 +25,10 @@ export function GET() {
     "",
     "## Core workflow",
     "",
-    "1. Understand and choose: inspect existing UI, name the primary task, compare distinct compositions.",
-    "2. Compose and express: write real copy first, resolve hierarchy, density, typography and surface finish.",
+    "1. Understand and choose: inspect existing UI, lock the neutral ramp and one accent hue, and reject unrequested purple-blue AI gradients or rainbow badges.",
+    "2. Compose and express: write real copy first, resolve hierarchy, density, typography, lightweight SVG diagrams and surface finish.",
     "3. Build and interact: use the real stack (or pair with Glaze UI when no library exists), implement loading/empty/error/focus states, add purposeful motion.",
-    "4. Verify and revise: inspect real desktop and 320px mobile renders, keyboard order, contrast and reduced motion.",
+    "4. Verify and revise: inspect real desktop and 320px mobile renders, keyboard order, WCAG AA contrast and reduced motion.",
     "",
     ...libraryGroups.flatMap((group) => [
       `## ${group}`,

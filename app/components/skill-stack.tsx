@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
+import { DitherCard } from "./dither-card";
 
 interface StackLayer {
   id: string;
@@ -95,7 +96,7 @@ export function SkillStack() {
 
   return (
     <div className="ds-stack">
-      <div className="ds-stack-stage" aria-label="Interactive 5-layer Design Skill architecture diagram">
+      <DitherCard as="div" className="ds-stack-stage" shapeIndex={0}>
         <div className="ds-stack-stage-head">
           <span className="ds-stack-badge">
             Layer {activeLayer.num} / 05
@@ -245,7 +246,7 @@ export function SkillStack() {
             Loaded on demand: <code>{activeLayer.files.map((f) => f.label).join(" + ")}</code>
           </span>
         </div>
-      </div>
+      </DitherCard>
 
       <div className="ds-stack-list" role="tablist" aria-label="Design Skill pipeline layers">
         {layers.map((layer) => {

@@ -15,7 +15,7 @@ export function DitherCard({
   shapeIndex = 0,
   children,
 }: {
-  as?: "article" | "li";
+  as?: "article" | "li" | "div";
   className?: string;
   shapeIndex?: number;
   children: React.ReactNode;

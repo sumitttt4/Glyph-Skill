@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, FileCode2, FileText, Terminal } from "lucide-react";
-import "@fontsource-variable/bricolage-grotesque/wght.css";
-import "@fontsource-variable/geist/wght.css";
-import "@fontsource-variable/geist-mono/wght.css";
+import "@fontsource-variable/manrope/wght.css";
+import "@fontsource-variable/inter/opsz.css";
 import { Header, Footer } from "../components/shell";
 import { CopyCode } from "../components/controls";
 import { DitherCard } from "../components/dither-card";

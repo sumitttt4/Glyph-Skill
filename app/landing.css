@@ -14,14 +14,16 @@ body:has(.landing) {
   --l-cobalt-bg: rgba(26, 69, 232, 0.09);
   --l-ok: #0d7a5e;
   --l-ok-bg: rgba(13, 122, 94, 0.1);
-  --l-display-font: "Bricolage Grotesque Variable", system-ui, -apple-system, sans-serif;
-  --l-font: "Geist Variable", system-ui, -apple-system, sans-serif;
-  --l-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --l-display-font: "Manrope Variable", system-ui, -apple-system, sans-serif;
+  --l-font: "Inter Variable", system-ui, -apple-system, sans-serif;
+  --l-num-font: "Inter Variable", system-ui, -apple-system, sans-serif;
+  --l-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --l-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --l-shadow-hero: 0 24px 64px -24px rgba(12, 16, 36, 0.22);
   background: var(--l-bg);
   color: var(--l-fg);
   font-family: var(--l-font);
+  font-feature-settings: "cv11", "ss01";
   caret-color: var(--l-accent);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -98,15 +100,11 @@ body:has(.landing) .theme-toggle {
   overflow-x: clip;
 }
 .landing h1,
-.landing h2 {
-  font-family: var(--l-display-font);
-  font-weight: 500;
-  text-wrap: balance;
-}
+.landing h2,
 .landing h3,
 .landing h4 {
-  font-family: var(--l-font);
-  font-weight: 500;
+  font-family: var(--l-display-font);
+  font-weight: 600;
   text-wrap: balance;
 }
 .l-wrap {
@@ -286,10 +284,11 @@ body:has(.landing) .theme-toggle {
 }
 .l-spec-strip dd {
   margin: 0;
-  font-family: var(--l-mono);
-  font-size: 15px;
-  font-weight: 500;
+  font-family: var(--l-num-font);
+  font-size: 16px;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
+  letter-spacing: -0.015em;
   color: var(--l-fg);
 }
 
@@ -557,8 +556,8 @@ body:has(.landing) .theme-toggle {
 }
 .ds-stats dd {
   margin: 0;
-  font-family: var(--l-mono);
-  font-size: 20px;
+  font-family: var(--l-num-font);
+  font-size: 21px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.02em;
@@ -1041,10 +1040,11 @@ body:has(.landing) .theme-toggle {
   color: var(--l-ok);
 }
 .ds-craft-log li span {
-  font-family: var(--l-mono);
+  font-family: var(--l-num-font);
   font-variant-numeric: tabular-nums;
   color: var(--l-muted);
-  font-size: 11.5px;
+  font-size: 12px;
+  font-weight: 500;
   flex-shrink: 0;
 }
 .ds-craft-log li b {
@@ -1121,9 +1121,9 @@ body:has(.landing) .theme-toggle {
   gap: 10px;
 }
 .ds-stack-badge {
-  font-family: var(--l-mono);
+  font-family: var(--l-num-font);
   font-size: 12px;
-  font-weight: 500;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
   padding: 3px 10px;
   border-radius: 999px;
@@ -1157,10 +1157,11 @@ body:has(.landing) .theme-toggle {
 }
 .ds-iso-label,
 .ds-iso-num {
-  font-family: var(--l-mono);
+  font-family: var(--l-num-font);
   font-size: 11.5px;
   font-weight: 600;
-  letter-spacing: 0.07em;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
   pointer-events: none;
 }
 .ds-iso-pulse {
@@ -1221,9 +1222,9 @@ body:has(.landing) .theme-toggle {
   color: var(--l-fg);
 }
 .ds-stack-num {
-  font-family: var(--l-mono);
+  font-family: var(--l-num-font);
   font-size: 12px;
-  font-weight: 500;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
   width: 28px;
   height: 28px;
@@ -1342,9 +1343,9 @@ body:has(.landing) .theme-toggle {
   margin-bottom: 18px;
 }
 .l-pillar-idx {
-  font-family: var(--l-mono);
+  font-family: var(--l-num-font);
   font-size: 12px;
-  font-weight: 500;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
   color: var(--l-muted);
 }
@@ -1831,9 +1832,9 @@ a.l-pillar-meta:hover {
   background: var(--l-raised);
 }
 .llms-group-num {
-  font-family: var(--l-mono);
+  font-family: var(--l-num-font);
   font-size: 12px;
-  font-weight: 500;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
   width: 28px;
   height: 28px;
@@ -1852,8 +1853,10 @@ a.l-pillar-meta:hover {
 }
 .llms-group-count {
   margin-left: auto;
-  font-family: var(--l-mono);
+  font-family: var(--l-num-font);
   font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
   color: var(--l-muted);
 }
 .llms-list {

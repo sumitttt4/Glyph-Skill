@@ -317,10 +317,11 @@ export function DocContent({ slug }: { slug: string }) {
               portfolio should not inherit the same hero and card grid.
             </p>
             <p>
-              Meaningful categorical colors and expressive brand palettes are
-              valid. Poppins, purple gradients and familiar layouts can be
-              considered choices. Font pairing should follow content, language,
-              brand and legibility.
+              Keep 85-95% of surfaces neutral and choose one primary accent hue
+              suited to the product. Never default to mixed purple-and-blue
+              palettes, violet glows, sparkle icons or rainbow decorative badges
+              unless the user explicitly supplies those brand colors. Font
+              pairing should follow content, language, brand and legibility.
             </p>
             <Note>
               The user’s goals and existing brand take precedence over aesthetic

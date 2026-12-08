@@ -366,8 +366,8 @@
     "file": "skills/design-skill/references/core-color-rules.md",
     "sections": [
       [
-        "choose-roles-before-counts",
-        "Choose roles before counts"
+        "choose-roles-before-counts-and-keep-accents-restrained",
+        "Choose roles before counts and keep accents restrained"
       ],
       [
         "measure-contrast-in-context",
@@ -768,14 +768,18 @@
   },
   {
     "slug": "library/anti-slop-rules",
-    "title": "Avoid unconsidered defaults",
+    "title": "Avoid unconsidered defaults and AI slop",
     "group": "Quality",
-    "description": "Load when output risks looking generic, or when reviewing for unconsidered defaults.",
+    "description": "Load when choosing a visual direction, whenever output risks looking generic, and as a mandatory pre-ship gate before finishing.",
     "file": "skills/design-skill/references/anti-slop-rules.md",
     "sections": [
       [
-        "question-defaults-not-vocabularies",
-        "Question defaults, not vocabularies"
+        "reject-default-purple-and-blue-ai-slop",
+        "Reject default purple-and-blue AI slop"
+      ],
+      [
+        "reject-random-rainbow-decoration",
+        "Reject random rainbow decoration"
       ],
       [
         "show-something-true",
@@ -786,8 +790,8 @@
         "Earn the decoration"
       ],
       [
-        "common-tells-of-unconsidered-output",
-        "Common tells of unconsidered output"
+        "mandatory-pre-ship-reject-gate",
+        "Mandatory pre-ship reject gate"
       ]
     ]
   },

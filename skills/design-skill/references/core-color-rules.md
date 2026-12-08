@@ -2,15 +2,15 @@
 
 Load when defining colour roles, palettes, contrast or light and dark themes. Requirement = correctness/accessibility obligation; Pattern = adaptable starting point; Taste hypothesis = design judgment to validate in context.
 
-### Choose roles before counts
+### Choose roles before counts and keep accents restrained
 * **Confidence Level**: Pattern
-* **Purpose**: Make color communicate coherent meaning.
-* **Reasoning**: A palette count cannot determine whether a screen is useful or expressive.
-* **Constraint**: Define background, surface, text, action, focus and semantic roles. Allow categorical colors and expressive brand palettes when their roles remain legible. Check how nearby colors compete. No universal single-accent or two-text-color lock.
+* **Purpose**: Make color communicate coherent meaning instead of decorative noise.
+* **Reasoning**: Mixing multiple competing brand hues (especially purple + blue together) or coloring every badge randomly breaks visual hierarchy and makes interfaces look AI-generated.
+* **Constraint**: Keep 85-95% of surfaces in calibrated light or dark neutrals (canvas, cards, hairlines, primary and muted ink). Pick ONE primary accent hue suited to the product for primary actions and focus rings. Never mix purple/violet and blue together as co-equal accents or gradient washes unless the user explicitly provides those brand colors. Reserve semantic colors (green, amber, red) strictly for real status signals, and allow categorical palettes only in data charts or labeled categories where colors encode real data.
 * **Example**:
-  * **Bad**: Remove half the legend categories to obey a three-color rule.
-  * **Good**: Use distinct category colors plus labels and shapes; reserve a strong action treatment for the next task.
-* **Exceptions**: Patterns may change when the product, user constraints or observed evidence justify it. Requirements remain.
+  * **Bad**: Purple eyebrow pills, blue primary buttons, violet-blue hero glow, and green/amber decorative badges on neutral feature cards.
+  * **Good**: Neutral canvas and borders, one clear action hue suited to the domain (such as ink black, forest green, warm terracotta, cobalt alone, or amber), with semantic hues reserved strictly for status.
+* **Exceptions**: Supplied brand systems that explicitly specify multiple brand hues, or data visualizations requiring categorical legends.
 
 ### Measure contrast in context
 * **Confidence Level**: Requirement

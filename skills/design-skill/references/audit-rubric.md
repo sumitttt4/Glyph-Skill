@@ -42,7 +42,7 @@ Score each area 0–3 (0 broken, 1 weak, 2 solid, 3 excellent) and list findings
 | Severity | Meaning | Examples |
 | --- | --- | --- |
 | Critical | Blocks a task, excludes a group of users, or misleads | Form cannot be submitted by keyboard; text fails 3:1; fake testimonials; page overflows at 390px hiding the CTA |
-| Major | Clearly harms usability, trust or perceived quality | Missing error states; three button styles; hero visual is clip-art; body text 13px grey on grey |
+| Major | Clearly harms usability, trust or perceived quality | Missing error states; three button styles; unrequested purple-and-blue AI-slop palette or rainbow badge soup; hero visual is clip-art; body text 13px grey on grey |
 | Minor | Polish issues a careful user notices | Uneven section padding; orphan word in headline; icon misaligned by 1px |
 | Suggestion | Optional improvements or taste calls | Try the serif accent on one phrase; tighten the KPI strip |
 
@@ -84,4 +84,4 @@ When time is short, check only these, in order:
 4. Is the primary action the most prominent element?
 5. Are loading, empty and error states present for the main data?
 6. Is anything fabricated (logos, testimonials, metrics)?
-7. Is there one obvious unconsidered default (identical cards, stock phrases, mixed icon sets)?
+7. Is there an obvious unconsidered AI-slop tell (unrequested purple+blue mix, sparkle icons, gradient headline text, rainbow decorative badges, em-dash copy, identical icon cards)?

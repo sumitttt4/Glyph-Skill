@@ -737,8 +737,8 @@
   --g-shadow: 0 0 0 1px rgba(255, 255, 255, 0.04), 0 30px 80px -20px rgba(0, 0, 0, 0.9);
 }
 .g[data-direction="luminous"] {
-  --g-bg: #fbfbfe;
-  --g-raised: #f2f1fb;
+  --g-bg: #fafafa;
+  --g-raised: #f2f4f6;
   --g-accent: #18181b;
   --g-btn-radius: 999px;
   --g-radius: 28px;

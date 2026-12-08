@@ -16,7 +16,7 @@ Clean is one direction, not the default for everything. A restaurant, a festival
 ## 1. Clean product
 **Feels** calm, precise, trustworthy. **Fits** B2B SaaS, productivity, fintech, analytics, HR, ops tools.
 - **Type**: Inter, Geist, Instrument Sans, Hanken Grotesk, Onest. Display 64–72px weight 500, −0.045em.
-- **Colour**: white or #FAFAF9; ink #0A0A0A; one accent (blue, green, violet or the brand's) for the primary action.
+- **Colour**: white or #FAFAF9; ink #0A0A0A; one restrained accent (ink black, forest green, burnt sienna, deep teal, cobalt alone, or the brand's own hue) for the primary action. Never mix purple and blue.
 - **Surfaces**: 16–24px radius, 1px 8% borders, soft shadows, raised #F5F5F4 panels.
 - **Visual**: real product UI in a window frame over a soft mesh gradient; bento cards with UI fragments.
 - **Motion**: fade-rise entrances, subtle hover.
@@ -27,7 +27,7 @@ Clean is one direction, not the default for everything. A restaurant, a festival
 ## 2. Dark technical
 **Feels** powerful, engineered, fast. **Fits** developer tools, APIs, infrastructure, AI platforms, security, data.
 - **Type**: Geist + Geist Mono, Inter + JetBrains Mono, Space Grotesk (for character) + Space Mono.
-- **Colour**: #000–#0A0A0A background, #FAFAFA text, #A1A1AA muted; one luminous accent (violet, cyan, lime, orange) for actions, live states and glows.
+- **Colour**: #000–#0A0A0A background, #FAFAFA text, #A1A1AA muted; one clear accent (crisp white on obsidian, amber, emerald, cyan, or burnt orange) for actions and live states. Never default to purple-on-blue dark mode glows.
 - **Surfaces**: near-black cards #0A0A0B with 1px rgba(255,255,255,.08) borders; inner glows; 12–16px radius.
 - **Visual**: terminal or code blocks with real syntax, product UI, dot grids, beams, shader fields (MeshGradient, GodRays, Dithering) kept dark and slow.
 - **Motion**: typing or stepping sequences, gradient borders that move slowly, cursor-reactive light only on desktop.
@@ -38,7 +38,7 @@ Clean is one direction, not the default for everything. A restaurant, a festival
 ## 3. Luminous AI
 **Feels** soft, optimistic, intelligent. **Fits** consumer AI, assistants, AI productivity, wellness apps.
 - **Type**: Inter Display, Geist, Sora, Outfit; optional Instrument Serif for one phrase.
-- **Colour**: light, airy neutrals with pastel gradient fields (lavender, peach, mint, sky) or deep navy-to-violet in dark.
+- **Colour**: light, airy neutrals with subtle mist, warm sand, soft sage or pale sky washes in light; deep charcoal with restrained slate or warm amber light in dark. Never default to purple-blue or navy-to-violet gradients.
 - **Surfaces**: frosted glass panels (backdrop blur, 70–85% surface), large 24–32px radii.
 - **Visual**: product conversation or output over MeshGradient/GrainGradient; floating chips showing results.
 - **Motion**: slow shader drift, gentle float on chips (2–4px), staggered message reveals.

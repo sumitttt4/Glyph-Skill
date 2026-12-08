@@ -46,7 +46,7 @@ Need production React components to pair with Design Skill? [Glaze UI](https://g
 
 Two plain-CSS kits ship in `assets/`: `starter.css` (landing pages, with presets for twelve style directions; the thirteenth, Clean product, is the default) and `product.css` (app shell, forms, tables, status, dialogs, density modes and dark tokens). Load only relevant guidance. Root reference filenames remain compatibility pointers.
 
-Requirements protect correctness, accessibility and truthful claims. Patterns are adaptable starting points. Taste hypotheses are judgments to inspect, not high-confidence evidence. Categorical colors, expressive brands, Poppins, gradients and familiar layouts are allowed when considered. The website's own blue buttons and fonts are not universal skill rules.
+Requirements protect correctness, accessibility and truthful claims. Patterns are adaptable starting points. Taste hypotheses are judgments to inspect, not high-confidence evidence. Keep 85-95% of surfaces neutral with one domain-appropriate accent hue, and never default to mixed purple-and-blue AI-slop palettes, sparkle icons or em-dash-heavy copy unless explicitly requested. The website's own colors and fonts are not universal skill rules.
 
 ## Review status
 

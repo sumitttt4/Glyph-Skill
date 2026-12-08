@@ -18,6 +18,7 @@ const rows: [string, string, string, Tab, string][] = [
   ["glaze-ui.md", "Pairs shadcn/ui + 4 Glaze finishes (glazeui.xyz)", "Components", "glaze", "Paired"],
   ["ai-interfaces.md", "Streaming scroll, tool traces, approval cards & voice", "AI UI", "glaze", "Ready"],
   ["visual-craft.md", "Type scale, spacing, surfaces, shadows and contrast", "Craft", "product", "Ready"],
+  ["svg-animations.md", "Isometric SVG stacks, stroke traces and reduced motion", "SVG", "product", "Ready"],
   ["product-ui.md", "Exception queues, shells, density modes and tables", "Product", "product", "Ready"],
   ["ux-writing.md", "Active verbs, honest errors and zero em-dash filler", "Copy", "quality", "Checked"],
   ["audit-rubric.md", "Scored visual, keyboard, 320px and contrast review", "Audit", "quality", "Checked"],
@@ -37,7 +38,7 @@ const sidebar: [typeof Compass, string, Tab][] = [
   [ShieldCheck, "Quality & Audit", "quality"],
 ];
 
-export function SkillWindow() {
+export function SkillWindow({ referenceCount = 30 }: { referenceCount?: number }) {
   const [tab, setTab] = useState<Tab>("all");
   const [finish, setFinish] = useState<Finish>("solid");
   const shown = tab === "all" ? rows : rows.filter((r) => r[3] === tab);
@@ -123,7 +124,7 @@ export function SkillWindow() {
           <dl className="ds-stats">
             <div>
               <dt>Guides</dt>
-              <dd className="is-cobalt">29</dd>
+              <dd className="is-cobalt">{referenceCount}</dd>
             </div>
             <div>
               <dt>Glaze UI</dt>

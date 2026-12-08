@@ -696,6 +696,39 @@
     ]
   },
   {
+    "slug": "library/svg-animations",
+    "title": "SVG diagrams and motion",
+    "group": "Build & behavior",
+    "description": "Load when designing interactive architecture diagrams, layered system stacks, flow visualizations, or lightweight animated hero visuals in inline SVG.",
+    "file": "skills/design-skill/references/svg-animations.md",
+    "sections": [
+      [
+        "1-when-to-use-interactive-svg",
+        "1. When to use interactive SVG"
+      ],
+      [
+        "2-geometry-and-painter-order",
+        "2. Geometry and painter order"
+      ],
+      [
+        "3-color-and-theme-integration",
+        "3. Color and theme integration"
+      ],
+      [
+        "4-motion-performance-and-reduced-motion",
+        "4. Motion, performance and reduced motion"
+      ],
+      [
+        "5-sync-and-accessibility",
+        "5. Sync and accessibility"
+      ],
+      [
+        "6-verification-checklist",
+        "6. Verification checklist"
+      ]
+    ]
+  },
+  {
     "slug": "library/responsive-rules",
     "title": "Responsive behavior",
     "group": "Build & behavior",

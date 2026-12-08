@@ -51,6 +51,7 @@ Do not dump every rule into every task. Start with the workflow and load only re
 | Component behavior and states | [Components](references/component-rules.md) |
 | Stack and functioning implementation | [Implementation](references/implementation.md), [frameworks](references/framework-rules.md) |
 | Interaction, interruption and gestures | [Motion](references/motion-rules.md) |
+| Interactive SVG diagrams, isometric stacks and stroke motion | [SVG diagrams and motion](references/svg-animations.md) |
 | Keyboard, names and contrast | [Accessibility](references/accessibility-rules.md) |
 | Mobile, zoom and long content | [Responsive](references/responsive-rules.md) |
 | Unconsidered defaults | [Anti-slop](references/anti-slop-rules.md) |

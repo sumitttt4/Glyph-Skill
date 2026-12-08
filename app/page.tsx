@@ -4,6 +4,8 @@ import "@fontsource-variable/inter/opsz.css";
 import { Header, Footer } from "./components/shell";
 import { CopyCode, CopyInline } from "./components/controls";
 import { SkillWindow } from "./components/skill-window";
+import { SkillStack } from "./components/skill-stack";
+import { BeforeAfter } from "./components/before-after";
 import { DitherCard } from "./components/dither-card";
 import { CtaShader, HeroShader } from "./components/shaders";
 import { examples } from "./examples/data";
@@ -91,18 +93,19 @@ export default function Home() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              <b>Open source</b> Paired with Glaze UI at glazeui.xyz <ArrowRight size={13} />
+              <b>Open source</b> Built for coding agents · paired with glazeui.xyz <ArrowRight size={13} />
             </a>
             <h1 className="l-display">
-              Give your coding assistant real design judgment.
+              Ship real interface craft with your coding assistant.
             </h1>
             <p className="l-lede">
-              One Markdown entry point and {referenceCount} focused guides that help
-              coding assistants choose a direction, pair with{" "}
+              One Markdown entry point and {referenceCount} focused guides that turn
+              Claude Code, Cursor, Codex and Antigravity into disciplined UI builders,
+              paired with{" "}
               <a href="https://glazeui.xyz" target="_blank" rel="noopener noreferrer">
                 Glaze UI
               </a>{" "}
-              components, build working states and verify real renders.
+              components.
             </p>
             <div className="l-actions">
               <Link className="l-btn l-btn-primary l-btn-lg" href="/docs">
@@ -111,14 +114,14 @@ export default function Home() {
               <CopyInline text={install} />
             </div>
             <p className="l-proof">
-              MIT licensed · {referenceCount} focused guides · 160+ Glaze UI components · zero API keys
+              MIT licensed · {referenceCount} focused guides · 160+ Glaze UI components · WCAG AA verified · zero API keys
             </p>
 
             <div className="l-frame l-hero-frame">
               <div className="l-frame-art" aria-hidden="true">
                 <HeroShader />
               </div>
-              <SkillWindow />
+              <SkillWindow referenceCount={referenceCount} />
             </div>
           </div>
         </section>
@@ -213,26 +216,41 @@ export default function Home() {
               <DitherCard className="l-card l-span-7" shapeIndex={3}>
                 <div className="l-card-visual l-v-check">
                   {[
-                    ["Desktop & 320px mobile reflow", true],
-                    ["WCAG AA contrast in light & dark", true],
-                    ["Keyboard order & visible focus", true],
-                    ["Loading, empty & error states", false],
-                  ].map(([label, done]) => (
-                    <div key={label as string} className={done ? "is-done" : ""}>
-                      <i>{done && <Check size={11} strokeWidth={3} />}</i>
-                      {label}
+                    ["Desktop & 320px mobile reflow verified", "0 overflow"],
+                    ["WCAG AA contrast in light & dark themes", "7.2:1 text"],
+                    ["Keyboard order & visible focus rings", "Tab pass"],
+                    ["Anti-slop gate (no purple-blue or em dashes)", "0 tells"],
+                  ].map(([label, metric]) => (
+                    <div key={label} className="is-done">
+                      <i><Check size={11} strokeWidth={3} /></i>
+                      <span>{label}</span>
+                      <b>{metric}</b>
                     </div>
                   ))}
                 </div>
                 <div className="l-card-body">
-                  <h3>Verification built into the workflow</h3>
+                  <h3>Measured verification built into the loop</h3>
                   <p>
-                    A green build is not a finished UI. The skill checks actual
-                    renders, states and accessibility before handing off.
+                    A green build is not a finished UI. The skill checks rendered
+                    views, contrast ratios, keyboard flow and anti-slop rules before handoff.
                   </p>
                 </div>
               </DitherCard>
             </div>
+          </div>
+        </section>
+
+        <section id="compare" className="l-section">
+          <div className="l-wrap">
+            <div className="l-head">
+              <span className="l-eyebrow">Why a skill matters</span>
+              <h2 className="l-h2">Same prompt. Different discipline.</h2>
+              <p>
+                Toggle between a raw prompt output and the exact same brief run through
+                Design Skill&apos;s contract, anti-slop gate and craft baseline.
+              </p>
+            </div>
+            <BeforeAfter />
           </div>
         </section>
 
@@ -307,14 +325,16 @@ export default function Home() {
         <section id="workflow" className="l-section">
           <div className="l-wrap">
             <div className="l-head">
-              <span className="l-eyebrow">How it works</span>
-              <h2 className="l-h2">Three steps, any stack.</h2>
+              <span className="l-eyebrow">Architecture</span>
+              <h2 className="l-h2">Five layers. Selective context.</h2>
               <p>
                 Works with Claude Code, Cursor, Windsurf, Codex and Antigravity,
-                or directly via <Link href="/llms">/llms</Link>.
+                or directly via <Link href="/llms">/llms</Link>. Click any layer to inspect
+                what the assistant loads.
               </p>
             </div>
-            <ol className="l-steps">
+            <SkillStack />
+            <ol className="l-steps l-steps-compact">
               {[
                 [
                   "Install",

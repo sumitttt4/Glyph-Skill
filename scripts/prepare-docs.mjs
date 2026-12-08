@@ -69,6 +69,7 @@ const groups = [
       "implementation.md",
       "framework-rules.md",
       "motion-rules.md",
+      "svg-animations.md",
       "responsive-rules.md",
       "accessibility-rules.md",
       "performance.md",
